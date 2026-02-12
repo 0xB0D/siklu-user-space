@@ -1,0 +1,6 @@
+# Match by phy index - phy0 is 5GHz, phy1 is 6GHz (adjust if reversed)
+# # phy0 = 5GHz
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="ath12k_pci", ATTR{phy80211/index}=="0", NAME="wlan29g"
+#
+# # phy1 = 6GHz
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="ath12k_pci", ATTR{phy80211/index}=="1", NAME="wlan32g"
