@@ -20,6 +20,17 @@ The reference MD5 sum for the used firmware is:
 md5sum /lib/firmware/ath12k/QCN9274/hw2.0/firmware-2.bin
 59d3e5599f7fdc4c30bfd678a3b68e03  /lib/firmware/ath12k/QCN9274/hw2.0/firmware-2.bin
 
+# Kernel parameters
+Add the following to your kernel command line
+ath12k.split_phy_mode=1 ath12k.force_dualmac=1
+
+- split_phy_mode
+  Tells the driver to put PHYs into split instead of MLO mode
+
+- force_dualmac
+  Only required on hardware without appropriate OTP fuses to load the
+  split mode firmware
+
 # PHY naming
 In order to make things easy and to ensure we always present the SSID on the PHY
 we want to - use a udev rule to name your PHYs.
